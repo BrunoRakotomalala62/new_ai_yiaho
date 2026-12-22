@@ -168,4 +168,10 @@ app.get("/", (_req, res) => res.json({
   },
 }));
 
-app.listen(PORT, () => console.log(`API prête sur http://localhost:${PORT}`));
+export default app;
+
+// Local uniquement : sur Vercel, l'application est exécutée comme fonction
+// serverless via api/index.js, sans app.listen().
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`API prête sur http://localhost:${PORT}`));
+}
